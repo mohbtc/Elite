@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Force | Complete Project Review</title>
+
+<style>
+:root {
+  --gold: #f59b16;
+  --gold-light: #ffbd48;
+  --dark: #191713;
+  --paper: #fffaf1;
+  --white: #ffffff;
+  --line: #eadcc6;
+  --text: #24211d;
+  --muted: #68635b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--paper);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+#progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 5px;
+  width: 100%;
+  background: #eee;
+  z-index: 1000;
+}
+
+#bar {
+  height: 5px;
+  width: 0;
+  background: var(--gold);
+}
+
+header {
+  background: linear-gradient(120deg, #171512, #382a18);
+  color: white;
+  padding: 45px 22px;
+  border-bottom: 5px solid var(--gold);
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+}
+
+.brand {
+  color: var(--gold-light);
+  font-weight: bold;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+header h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  margin: 20px 0 10px;
+  line-height: 1.15;
+}
+
+header p {
+  max-width: 750px;
+  color: #eee0c9;
+}
+
+.notice {
+  margin-top: 22px;
+  padding: 15px;
+  background: #30271c;
+  border: 1px solid #70552e;
+  border-radius: 10px;
+  color: #ffe4b4;
+}
+
+button {
+  padding: 11px 17px;
+  border: none;
+  border-radius: 8px;
+  background: var(--gold);
+  color: #211708;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 15px 8px 0 0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 245px 1fr;
+  gap: 25px;
+  max-width: 1200px;
+  margin: auto;
+  padding: 30px 18px;
+}
+
+nav {
+  position: sticky;
+  top: 15px;
+  align-self: start;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 17px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+nav strong {
+  display: block;
+  margin-bottom: 12px;
+}
+
+nav a {
+  display: block;
+  padding: 7px 9px;
+  color: #51483b;
+  text-decoration: none;
+  font-size: 14px;
+  border-radius: 7px;
+}
+
+nav a:hover {
+  background: #fff0d6;
+  color: #9a5a00;
+}
+
+main { min-width: 0; }
+
+section {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 7px 20px #5c3b1009;
+  scroll-margin-top: 15px;
+}
+
+section h2 {
+  font-size: 25px;
+  margin: 8px 0 13px;
+}
+
+section h3 {
+  margin: 20px 0 8px;
+}
+
+section p {
+  margin: 10px 0;
+  color: #514b43;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 30px;
+  background: #fff0d4;
+  border: 1px solid #f4d49f;
+  color: #8a5000;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.card {
+  background: #fffaf1;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 15px;
+}
+
+.card strong {
+  display: block;
+  font-size: 23px;
+  color: #a35c00;
+}
+
+.card small { color: var(--muted); }
+
+ul, ol { padding-left: 23px; }
+li { margin: 7px 0; }
+
+.callout {
+  padding: 15px;
+  margin: 15px 0;
+  background: #fff7e9;
+  border-left: 4px solid var(--gold);
+  border-radius: 7px;
+}
+
+.warning {
+  background: #fff3f0;
+  border-left-color: #d65b3e;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  font-size: 14px;
+}
+
+th, td {
+  border: 1px solid var(--line);
+  padding: 10px;
+  text-align: left;
+}
+
+th { background: #fff0d6; }
+
+.table-wrap { overflow-x: auto; }
+
+details {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 30px;
+  font-size: 13px;
+}
+
+@media(max-width:800px) {
+  .layout { grid-template-columns: 1fr; }
+  nav {
+    position: relative;
+    max-height: none;
+  }
+  section { padding: 19px; }
+}
+
+@media print {
+  nav, button, #progress { display: none; }
+  .layout { display: block; }
+  section { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="progress"><div id="bar"></div></div>
+
+<header>
+<div class="container">
+
+<div class="brand">ELITE FORCE SPACE · COMMUNITY LEARNING</div>
+
+<h1>Complete Project Review</h1>
+
+<p>
+A guided review of the Elite Force presentation.
+Understand the ecosystem, token structure, NFT categories,
+matrix system, roadmap and wallet connection process.
+</p>
+
+<div class="notice">
+<strong>Training note:</strong>
+The Leadership Salary section (PDF page 9) is intentionally
+excluded. This is an educational review, not a guarantee
+of earnings or a recommendation to purchase.
+</div>
+
+<button onclick="window.print()">Print / Save as PDF</button>
+<button onclick="document.querySelectorAll('details').forEach(x=>x.open=true)">
+Expand FAQs
+</button>
+
+</div>
+</header>
+
+<div class="layout">
+
+<nav>
+<strong>REVIEW CONTENTS</strong>
+<a href="#intro">01 · Introduction</a>
+<a href="#early">02 · Early Bird</a>
+<a href="#nfts">03–04 · NFT Categories</a>
+<a href="#token">05 · E-FORCE Token</a>
+<a href="#roadmap">06 · Roadmap</a>
+<a href="#packages">07 · Package Prices</a>
+<a href="#distribution">08 · Distribution</a>
+<a href="#spillover">10 · Spillover</a>
+<a href="#x12">11–12 · Force X12</a>
+<a href="#generation">13–22 · Generation Charts</a>
+<a href="#wallet">23 · Wallet Connection</a>
+<a href="#channels">24–25 · Official Channels</a>
+<a href="#questions">Discussion Questions</a>
+<a href="#safety">Safety & Verification</a>
+</nav>
+
+<main>
+
+<section id="intro">
+<span class="tag">PDF PAGE 1</span>
+<h2>Introduction to Elite Force Space</h2>
+
+<p>
+The presentation introduces Elite Force Space with the statement:
+"Join the Global Decentralized Revolution with Elite Force Space.
+Step into Financial Freedom with 100% On-Chain Security."
+</p>
+
+<div class="callout">
+<strong>How to explain this:</strong>
+This is the project's introductory positioning and slogan.
+It should not be treated as independent proof of financial
+freedom or absolute security.
+</div>
+
+<p>
+Today's objective is to understand what the presentation says,
+learn the terminology and distinguish current features from
+future roadmap plans.
+</p>
+</section>
+
+<section id="early">
+<span class="tag">PDF PAGE 2</span>
+<h2>Early Bird for New Users</h2>
+
+<p>
+The presentation describes an allocation for newly registered users.
+</p>
+
+<div class="grid">
+<div class="card"><strong>3,000</strong><small>New users</small></div>
+<div class="card"><strong>25</strong><small>E-FORCE tokens per user</small></div>
+<div class="card"><strong>75,000</strong><small>Total allocation</small></div>
+</div>
+
+<p><strong>Calculation:</strong> 3,000 × 25 = 75,000 E-FORCE.</p>
+
+<div class="callout warning">
+<strong>Details requiring confirmation:</strong>
+Eligibility rules, registration deadline, claim process,
+distribution date and token contract are not specified
+on this page.
+</div>
+</section>
+
+<section id="nfts">
+<span class="tag">PDF PAGES 3–4</span>
+<h2>Free NFT Categories</h2>
+
+<p>
+The presentation lists four NFT categories and describes
+token allocations and additional benefits for eligible holders.
+</p>
+
+<div class="grid">
+<div class="card"><strong>100</strong><b>Galaxy Pass</b><small>Maximum supply</small></div>
+<div class="card"><strong>250</strong><b>Cyber Titan</b><small>Maximum supply</small></div>
+<div class="card"><strong>150</strong><b>Apex Commander</b><small>Maximum supply</small></div>
+<div class="card"><strong>500</strong><b>Force Guardian</b><small>Maximum supply</small></div>
+</div>
+
+<h3>Benefits described</h3>
+<ul>
+<li>Free E-FORCE token allocation for eligible holders.</li>
+<li>Special recognition within the ecosystem.</li>
+<li>Potential additional holder benefits.</li>
+</ul>
+
+<div class="callout warning">
+The PDF does not specify exact token allocations,
+claim dates, eligibility conditions or all future benefits.
+Confirm these details before presenting them as guaranteed.
+</div>
+</section>
+
+<section id="token">
+<span class="tag">PDF PAGE 5</span>
+<h2>E-FORCE Token Ecosystem</h2>
+
+<div class="grid">
+<div class="card"><strong>10,000,000</strong><small>Total supply stated</small></div>
+<div class="card"><strong>BEP-20</strong><small>Token standard stated</small></div>
+<div class="card"><strong>BNB Chain</strong><small>Network stated</small></div>
+</div>
+
+<h3>Utilities described in the PDF</h3>
+<ul>
+<li><strong>Burn mechanism:</strong> A deflationary mechanism is described.</li>
+<li><strong>Staking:</strong> Staking opportunities and ecosystem rewards.</li>
+<li><strong>DAO governance:</strong> Token holders are described as having voting rights.</li>
+<li><strong>Exclusive rewards:</strong> Rewards and leader grants are mentioned.</li>
+<li><strong>PancakeSwap:</strong> Integration and trading pairs are referenced.</li>
+<li><strong>Non-custodial distribution:</strong> Also described in the presentation.</li>
+</ul>
+
+<div class="callout warning">
+The PDF does not independently establish which utilities
+are currently live. Verify functionality and contract details.
+</div>
+</section>
+
+<section id="roadmap">
+<span class="tag">PDF PAGE 6</span>
+<h2>Official Development Roadmap</h2>
+
+<p>The presentation identifies the following development areas:</p>
+
+<ol>
+<li>E-FORCE Airdrop</li>
+<li>Elite Matrix</li>
+<li>E-FORCE Token</li>
+<li>Core Matrix</li>
+<li>Core Salary</li>
+<li>E-FORCE Gaming NFTs</li>
+<li>E-FORCE Staking</li>
+<li>E-FORCE DEX Listing</li>
+<li>Force Matrix</li>
+<li>DAO Governance</li>
+</ol>
+
+<div class="callout">
+The roadmap includes items marked Active and Coming Soon.
+Check the latest official project announcements before
+describing any item as completed or available.
+</div>
+</section>
+
+<section id="packages">
+<span class="tag">PDF PAGE 7</span>
+<h2>Elite Matrix Package Prices</h2>
+
+<p>The presentation displays the following package prices:</p>
+
+<div class="grid">
+<div class="card"><strong>$5</strong><small>Package 1</small></div>
+<div class="card"><strong>$10</strong><small>Package 2</small></div>
+<div class="card"><strong>$20</strong><small>Package 3</small></div>
+<div class="card"><strong>$40</strong><small>Package 4</small></div>
+<div class="card"><strong>$80</strong><small>Package 5</small></div>
+<div class="card"><strong>$120</strong><small>Package 6</small></div>
+<div class="card"><strong>$200</strong><small>Package 7</small></div>
+<div class="card"><strong>$350</strong><small>Package 8</small></div>
+<div class="card"><strong>$500</strong><small>Package 9</small></div>
+<div class="card"><strong>$675</strong><small>Package 10</small></div>
+</div>
+
+<p>
+These are the prices shown in the presentation.
+Understand the activation and participation conditions
+before explaining the packages to members.
+</p>
+</section>
+
+<section id="distribution">
+<span class="tag">PDF PAGE 8</span>
+<h2>How the 100% Distribution Works</h2>
+
+<p>The PDF illustrates a distribution breakdown for a $5 example.</p>
+
+<div class="table-wrap">
+<table>
+<tr><th>Distribution Category</th><th>Percentage</th></tr>
+<tr><td>Direct Placement</td><td>20%</td></tr>
+<tr><td>Auto Placement Branch</td><td>20%</td></tr>
+<tr><td>7-Layer Pool</td><td>40%</td></tr>
+<tr><td>Monthly Salary</td><td>20%</td></tr>
+<tr><th>Total</th><th>100%</th></tr>
+</table>
+</div>
+
+<h3>7-Layer Pool Breakdown</h3>
+
+<div class="table-wrap">
+<table>
+<tr><th>Layer</th><th>Percentage</th></tr>
+<tr><td>Layer 1</td><td>50%</td></tr>
+<tr><td>Layer 2</td><td>10%</td></tr>
+<tr><td>Layer 3</td><td>10%</td></tr>
+<tr><td>Layer 4</td><td>10%</td></tr>
+<tr><td>Layer 5</td><td>10%</td></tr>
+<tr><td>Layer 6</td><td>5%</td></tr>
+<tr><td>Layer 7</td><td>5%</td></tr>
+</table>
+</div>
+
+<div class="callout warning">
+This is the distribution structure described in the PDF.
+The actual funding, payment conditions and transaction
+records require independent verification.
+</div>
+</section>
+
+<section id="spillover">
+<span class="tag">PDF PAGE 10</span>
+<h2>Multi-Directional Placement & Spillover</h2>
+
+<p>The presentation uses several placement terms:</p>
+
+<ul>
+<li><strong>Direct partner:</strong> A person directly referred.</li>
+<li><strong>Downline:</strong> Participants placed below a member.</li>
+<li><strong>Upline spillover:</strong> Placement attributed to an upline member.</li>
+<li><strong>Downline overflow:</strong> Placement flowing through a downline structure.</li>
+<li><strong>Overtaking:</strong> A downline partner activates higher slot tiers before an upline partner in the queue.</li>
+<li><strong>Level freeze:</strong> A term used in the described placement system.</li>
+<li><strong>Rebirth placement:</strong> A recycling or re-entry mechanism described by the project.</li>
+<li><strong>Crossline spillover:</strong> Placement across different branches.</li>
+</ul>
+
+<div class="callout">
+These are the project's described mechanics.
+Ask the team for practical examples of each term.
+Spillover should not be presented as guaranteed income.
+</div>
+</section>
+
+<section id="x12">
+<span class="tag">PDF PAGES 11–12</span>
+<h2>Force X12 Matrix Cycle</h2>
+
+<h3>Inner Orbit</h3>
+<p>
+The presentation describes three positions in the inner orbit,
+filled through direct referrals or upline spillovers.
+</p>
+
+<h3>Outer Orbit</h3>
+<p>
+The outer orbit contains nine positions.
+The document describes rewards associated with eight
+of those positions.
+</p>
+
+<div class="grid">
+<div class="card"><strong>3</strong><small>Inner Orbit positions</small></div>
+<div class="card"><strong>9</strong><small>Outer Orbit positions</small></div>
+<div class="card"><strong>12</strong><small>Total positions</small></div>
+</div>
+
+<h3>Rebirth / Recycling</h3>
+<p>
+The PDF describes positions 11 and 12 as triggering
+rebirth or recycling, with a rebirth fee directed to
+the Token Vault.
+</p>
+
+<h3>FIFO</h3>
+<p>
+FIFO means First In, First Out. The presentation describes
+this as a method for routing incoming partners across branches.
+</p>
+
+<div class="callout warning">
+The exact reward triggers, funding source, rebirth fees,
+withdrawal conditions and queue rules need confirmation.
+The PDF's stated 20% reward per position is not a guarantee
+that a payout will occur.
+</div>
+</section>
+
+<section id="generation">
+<span class="tag">PDF PAGES 13–22</span>
+<h2>Seven-Generation Earning Charts</h2>
+
+<p>
+These pages contain earning illustrations for different
+package levels, showing theoretical positions across
+seven generations.
+</p>
+
+<div class="grid">
+<div class="card"><strong>5</strong><small>Generation 1 positions</small></div>
+<div class="card"><strong>25</strong><small>Generation 2 positions</small></div>
+<div class="card"><strong>125</strong><small>Generation 3 positions</small></div>
+<div class="card"><strong>625</strong><small>Generation 4 positions</small></div>
+<div class="card"><strong>3,125</strong><small>Generation 5 positions</small></div>
+<div class="card"><strong>15,625</strong><small>Generation 6 positions</small></div>
+<div class="card"><strong>78,125</strong><small>Generation 7 positions</small></div>
+</div>
+
+<p>
+The theoretical total shown by these position counts is 97,655.
+</p>
+
+<div class="callout warning">
+Important: These charts are projections and illustrations
+in the source document. They are not guaranteed payouts.
+Some printed chart totals may not reconcile with the
+individual row values. Do not present projected amounts
+as assured earnings.
+</div>
+</section>
+
+<section id="wallet">
+<span class="tag">PDF PAGE 23</span>
+<h2>Connect Your Wallets</h2>
+
+<p>The presentation outlines a wallet connection process.</p>
+
+<h3>Step 1: Get a Web3 Wallet</h3>
+<p>
+The PDF names MetaMask, Trust Wallet and Binance Web3 Wallet
+as examples.
+</p>
+
+<h3>Step 2: Connect to BNB Smart Chain</h3>
+<p>
+The presentation says to switch to BNB Smart Chain and fund
+the wallet with BEP-20 USDT and a small amount of BNB for gas.
+</p>
+
+<h3>Step 3: Connect to the dApp</h3>
+<p>
+Connect the wallet to the Elite Force Space dApp, enter a
+sponsor code and activate tiers starting from $5.
+</p>
+
+<div class="callout warning">
+Never share your seed phrase, private key or wallet password.
+Verify the official website and contract address independently.
+Read every transaction before signing. Never approve unknown
+wallet permissions.
+</div>
+</section>
+
+<section id="channels">
+<span class="tag">PDF PAGES 24–25</span>
+<h2>Official Channels & Closing</h2>
+
+<p>The presentation lists these communication channels:</p>
+
+<ul>
+<li>Official X / Twitter account</li>
+<li>Official website</li>
+<li>Official Telegram channel</li>
+<li>Official Telegram group</li>
+<li>Official YouTube channel</li>
+</ul>
+
+<p>
+Verify the exact links through confirmed project sources
+before sharing them with community members.
+</p>
+
+<div class="callout">
+The final page closes with a thank-you message and repeats
+the project's introductory slogan.
+</div>
+</section>
+
+<section id="questions">
+<span class="tag">FOR THE CLASS</span>
+<h2>Questions to Ask the Team</h2>
+
+<ol>
+<li>What is the official E-FORCE token contract address?</li>
+<li>Which roadmap features are live today?</li>
+<li>What are the exact Early Bird eligibility and claim terms?</li>
+<li>What are the token allocations for each NFT category?</li>
+<li>Are smart contracts and audit reports publicly available?</li>
+<li>How are matrix rewards funded?</li>
+<li>What are the exact rebirth triggers and fees?</li>
+<li>Can the team provide verified examples for the earning charts?</li>
+</ol>
+</section>
+
+<section id="safety">
+<span class="tag">IMPORTANT</span>
+<h2>Safety & Responsible Presentation</h2>
+
+<ul>
+<li>Use the phrase "the PDF states" when explaining unverified claims.</li>
+<li>Separate live features from future roadmap plans.</li>
+<li>Do not promise profits or guaranteed earnings.</li>
+<li>Do not describe on-chain systems as absolutely secure.</li>
+<li>Never pressure members to buy packages or connect wallets.</li>
+<li>Encourage independent verification of contracts and claims.</li>
+</ul>
+
+<div class="callout warning">
+<strong>Risk reminder:</strong>
+Token, NFT, package and matrix structures can involve
+substantial financial risk. This is an educational review
+of the supplied presentation, not an endorsement.
+</div>
+</section>
+
+</main>
+</div>
+
+<footer>
+Elite Force Space · Community Learning Review<br>
+Leadership Salary page intentionally excluded.
+</footer>
+
+<script>
+window.addEventListener("scroll", function() {
+  const page = document.documentElement;
+  const progress =
+    page.scrollTop / (page.scrollHeight - page.clientHeight) * 100;
+
+  document.getElementById("bar").style.width = progress + "%";
+});
+</script>
+
+</body>
+</html>
